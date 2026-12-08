@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08161f" />
+  <title>HapusLatar — Penghapus Latar Gambar · Haikal Fadhili</title>
+  <meta
+    name="description"
+    content="Penghapus latar belakang foto minimalis dalam ekosistem Liquid Glass Haikal Fadhili. Dua opsi: Hapus Cerdas (AI) dan Latar Warna Polos. 100% lokal di browser."
+  />
+
+  <!-- Inisialisasi tema, atmosfer, dan karakter kaca persis seperti Portofolio agar bebas kedip -->
+  <script>
+    (function () {
+      const root = document.documentElement;
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem("hf-tampilan") || "{}") || {};
+      } catch (_) {}
+      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const tema = saved.tema === "terang" || saved.tema === "gelap" ? saved.tema : (sysDark ? "gelap" : "terang");
+      const latar = ["lautan", "hutan", "senja", "malam"].includes(saved.latar) ? saved.latar : "lautan";
+      const ua = navigator.userAgent || "";
+      const isChromium = (Boolean(window.chrome) || /Chrome\/|Chromium\/|CriOS\/|Edg\//.test(ua)) && !/Firefox\/|FxiOS\//.test(ua);
+      const canRefract = typeof CSS !== "undefined" && CSS.supports && CSS.supports("backdrop-filter", "url(#refraksi)") && isChromium;
+      const lowPower = (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
+                       (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
+      if (lowPower) root.dataset.ringan = "ya";
+      const pilihanKaca = ["otomatis", "clear", "frosted", "blur"].includes(saved.kaca) ? saved.kaca : "otomatis";
+      const kacaAktif = pilihanKaca === "otomatis" ? (lowPower ? "blur" : (canRefract ? "clear" : "blur")) : pilihanKaca;
+      root.dataset.tema = tema;
+      root.dataset.latar = latar;
+      root.dataset.kaca = kacaAktif;
+      root.dataset.refraksi = canRefract && !(lowPower && pilihanKaca === "otomatis") ? "ya" : "tidak";
+      if (saved.gerak === "jeda") root.dataset.gerak = "jeda";
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Filter SVG Refraksi Optik Liquid Glass & Simbol Ikon (Selaras 100% dengan Portofolio) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="refraksi" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="11" result="riak" />
+        <feGaussianBlur in="riak" stdDeviation="3" result="riak-halus" />
+        <feFlood flood-color="#808080" x="9%" y="14%" width="82%" height="72%" result="tengah" />
+        <feGaussianBlur in="tengah" stdDeviation="9" x="0" y="0" width="100%" height="100%" result="tengah-lembut" />
+        <feComposite in="tengah-lembut" in2="riak-halus" operator="over" result="peta" />
+        <feDisplacementMap in="SourceGraphic" in2="peta" scale="46" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <symbol id="gelombang" viewBox="0 0 360 220">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M-20 180 C 60 120, 130 210, 210 130 S 310 40, 390 85" />
+          <path d="M-20 192 C 66 132, 136 218, 216 140 S 314 52, 390 98" opacity=".82" />
+          <path d="M-20 204 C 72 144, 142 226, 222 150 S 318 64, 390 111" opacity=".64" />
+          <path d="M-20 216 C 78 156, 148 234, 228 160 S 322 76, 390 124" opacity=".46" />
+          <path d="M-20 168 C 54 108, 124 202, 204 120 S 306 28, 390 72" opacity=".7" />
+          <path d="M-20 156 C 48 96, 118 194, 198 110 S 302 16, 390 59" opacity=".48" />
+        </g>
+      </symbol>
+
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" />
+        </g>
+      </symbol>
+
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" />
+      </symbol>
+
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3 1.9 4.9L18.8 9.8l-4.9 1.9L12 16.6l-1.9-4.9-4.9-1.9 4.9-1.9L12 3Zm6.5 12 .9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1ZM5.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" />
+      </symbol>
+
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 15.5V4.5m0 0-4.2 4.2M12 4.5l4.2 4.2" />
+          <path d="M4.5 15.5v2.3A2.2 2.2 0 0 0 6.7 20h10.6a2.2 2.2 0 0 0 2.2-2.2v-2.3" />
+        </g>
+      </symbol>
+
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4.5v11m0 0-4.2-4.2M12 15.5l4.2-4.2" />
+          <path d="M4.5 16.5v1.3A2.2 2.2 0 0 0 6.7 20h10.6a2.2 2.2 0 0 0 2.2-2.2v-1.3" />
+        </g>
+      </symbol>
+
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Latar Atmosfer Hidup: Mesh Gradien + 6 Blob Cahaya + 7 Bentuk Refraksi Geometris (Identik dengan Portofolio) -->
+  <div class="atmosfer" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+    <span class="blob b5"></span>
+    <span class="blob b6"></span>
+
+    <div class="parallax-layer">
+      <span class="bentuk s1"></span>
+      <span class="bentuk s2"></span>
+      <span class="bentuk s4"></span>
+    </div>
+    <div class="parallax-layer">
+      <span class="bentuk s3"></span>
+      <span class="bentuk s5"></span>
+      <span class="bentuk s6"></span>
+      <span class="bentuk s7"></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Floating Capsule Navbar Khas Portofolio (Ringkas Tanpa Tombol Berlebih) -->
+    <div class="top-shell">
+      <header class="top glass">
+        <a class="brand" href="../portofolio/index.html#karya" aria-label="HapusLatar — Bagian dari Portofolio Haikal Fadhili">
+          <img src="./assets/favicon.svg" width="36" height="36" alt="" />
+          <span class="brand-text">HapusLatar<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="top-actions">
+          <a class="cmd-pill" href="../portofolio/index.html#karya" title="Kembali ke Portofolio Haikal Fadhili">
+            <svg class="ikon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+            <span>Portofolio</span>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn theme"
+            id="themeQuickBtn"
+            aria-label="Ganti tema terang atau gelap"
+            title="Ganti tema terang / gelap"
+          >
+            <svg class="ikon ikon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+            <svg class="ikon ikon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <!-- Panggung Kerja Utama Liquid Glass -->
+    <main class="main-stage">
+      <section class="workspace glass" id="workspace">
+        <svg class="workspace-waves" aria-hidden="true"><use href="#gelombang" /></svg>
+
+        <div class="head-copy">
+          <div class="status-pill glass-chip">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>100% Diproses Lokal di Browser &middot; Tanpa Unggah Server</span>
+          </div>
+
+          <p class="editorial-kicker">UTILITAS VISUAL &middot; EKOSISTEM LIQUID GLASS</p>
+
+          <h1 class="stage-title">
+            Hapus Latar <span class="title-accent">Gambar.</span>
+          </h1>
+
+          <p class="stage-lead" id="modeDesc">
+            Memisahkan objek utama (orang, produk, hewan) dari latar belakang kompleks secara otomatis dengan AI di browser Anda.
+          </p>
+        </div>
+
+        <!-- Hanya 2 Opsi Utama dengan Segmented Control Kapsul Meluncur Khas Portofolio -->
+        <div
+          class="segmen mode-switch"
+          role="tablist"
+          aria-label="Pilih metode hapus latar"
+          style="--jumlah: 2; --indeks: 0"
+        >
+          <span class="segmen-indikator" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="seg-btn mode-tab active"
+            data-mode="smart"
+            role="tab"
+            aria-selected="true"
+            id="tabSmart"
+          >
+            <svg class="ikon" aria-hidden="true"><use href="#i-sparkles" /></svg>
+            <span>Hapus Cerdas</span>
+          </button>
+          <button
+            type="button"
+            class="seg-btn mode-tab"
+            data-mode="solid"
+            role="tab"
+            aria-selected="false"
+            id="tabSolid"
+          >
+            <span class="solid-dot-icon" aria-hidden="true"></span>
+            <span>Latar Warna Polos</span>
+          </button>
+        </div>
+
+        <!-- Bar Kontekstual Khusus Opsi Latar Warna Polos (Hanya Muncul di Mode Polos Saat Gambar Ada) -->
+        <div class="solid-bar" id="solidBar" hidden>
+          <label class="color-chip" title="Klik warna pada gambar atau klik lingkaran ini untuk memilih warna latar">
+            <input type="color" id="colorInput" value="#ffffff" aria-label="Warna latar yang dihapus" />
+            <span class="swatch" id="colorSwatch"></span>
+            <span class="color-hint" id="colorHex">#FFFFFF &middot; Klik gambar untuk pilih warna</span>
+          </label>
+
+          <label class="tolerance-wrap" for="toleranceRange">
+            <span>Toleransi <strong id="toleranceVal">28</strong></span>
+            <input type="range" id="toleranceRange" min="4" max="85" value="28" />
+          </label>
+        </div>
+
+        <!-- Area Unggah & Pratinjau Hasil -->
+        <div class="stage-wrap">
+          <input
+            type="file"
+            id="fileInput"
+            class="sr-file-input"
+            accept="image/*,.png,.jpg,.jpeg,.jfif,.pjpeg,.pjp,.webp,.avif,.gif,.apng,.bmp,.dib,.svg,.svgz,.ico,.cur,.heic,.heif,.hif,.tif,.tiff,.dng,.psd,.psb,.tga,.icb,.vda,.vst,.jxl,.ppm,.pgm,.pbm,.pnm,.hdr,.pic,.xbm"
+          />
+
+          <!-- Tampilan Awal: Dropzone Kaca Taktil -->
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Unggah atau seret gambar ke sini">
+            <span class="pillar-icon drop-icon" aria-hidden="true">
+              <svg class="ikon" aria-hidden="true"><use href="#i-upload" /></svg>
+            </span>
+            <strong>Klik atau seret gambar ke sini</strong>
+            <small>
+              Mendukung PNG, JPG, WebP, AVIF, HEIC/HEIF, GIF, BMP, SVG, ICO, TIFF, PSD, TGA, JXL, HDR, PPM &middot; Bisa tempel (<kbd>Ctrl V</kbd>)
+            </small>
+          </div>
+
+          <!-- Tampilan Hasil: Bingkai Pratinjau + Pembagi Sebelum / Sesudah -->
+          <div class="viewer" id="viewer" hidden>
+            <div class="compare-frame">
+              <div class="compare-box" id="compareBox">
+                <canvas id="resultCanvas"></canvas>
+
+                <div class="original-clip" id="originalClip">
+                  <canvas id="originalCanvas"></canvas>
+                </div>
+
+                <div
+                  class="split-line"
+                  id="splitLine"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Geser untuk membandingkan gambar asli dan hasil hapus latar"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                >
+                  <span class="split-knob" aria-hidden="true">&harr;</span>
+                </div>
+
+                <div class="loading-veil" id="loadingVeil" hidden>
+                  <div class="spinner" aria-hidden="true"></div>
+                  <p id="loadingText">Menyiapkan model cerdas...</p>
+                </div>
+              </div>
+            </div>
+            <p class="viewer-caption" id="viewerCaption">Geser garis pemisah untuk melihat foto asli.</p>
+          </div>
+        </div>
+
+        <!-- Hanya 2 Tombol Aksi Saat Gambar Sudah Dimuat -->
+        <div class="actions" id="actionBar" hidden>
+          <button type="button" class="btn" id="changeImgBtn">
+            <span>Ganti Gambar</span>
+          </button>
+          <button type="button" class="btn primary" id="downloadBtn">
+            <svg class="ikon" aria-hidden="true"><use href="#i-download" /></svg>
+            <span>Unduh PNG</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Selaras dengan Portofolio -->
+    <footer class="foot">
+      <div class="foot-left">
+        <span>&copy; <span id="yearNow"></span> <strong>Haikal Fadhili</strong>. Dirancang dalam ekosistem Liquid Glass.</span>
+      </div>
+      <div class="foot-right">
+        <a href="../portofolio/index.html#karya" class="top-jump">
+          <span>Lihat Karya Lainnya &nearr;</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Kapsul Melayang -->
+  <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
