@@ -45,7 +45,7 @@
   />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=20261217-v2" />
 </head>
 <body>
   <!-- Filter SVG Refraksi Optik Liquid Glass & Simbol Ikon (Selaras 100% dengan Portofolio) -->
@@ -102,6 +102,63 @@
 
       <symbol id="i-arrow-left" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6" />
+      </symbol>
+
+      <symbol id="i-compare" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+          <path d="M12 3v18M8.8 10l-2 2 2 2M15.2 10l2 2-2 2" />
+        </g>
+      </symbol>
+
+      <symbol id="i-wand" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m4.5 19.5 9.8-9.8m1.6-4.7.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8ZM8.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5.5-1.3Zm10 8.5.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5.5-1.3Z" />
+          <circle cx="15.3" cy="8.7" r="1.4" />
+        </g>
+      </symbol>
+
+      <symbol id="i-brush" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18.4 3.6 2 2a1.8 1.8 0 0 1 0 2.5L12 16.5l-3.5-3.5 8.4-8.4a1.8 1.8 0 0 1 2.5 0Z" />
+          <path d="M8.5 13c-2.2.2-3.6 1.6-3.8 3.7-.1 1.1-.6 1.9-1.5 2.4 1.3.7 3 .9 4.5.3 1.7-.7 2.8-2.2 2.8-4.4" />
+        </g>
+      </symbol>
+
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M12 5.5v13M5.5 12h13" />
+      </symbol>
+
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M5.5 12h13" />
+      </symbol>
+
+      <symbol id="i-undo" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.5 7.5 4.5 11.5l4 4" />
+          <path d="M5 11.5h9.2a5.3 5.3 0 1 1 0 10.6H11" />
+        </g>
+      </symbol>
+
+      <symbol id="i-redo" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15.5 7.5 4 4-4 4" />
+          <path d="M19 11.5H9.8a5.3 5.3 0 1 0 0 10.6H13" />
+        </g>
+      </symbol>
+
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 5.5v5h5" />
+          <path d="M5.2 10.5a7.8 7.8 0 1 1-.4 4.2" />
+        </g>
+      </symbol>
+
+      <symbol id="i-edge" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8" stroke-dasharray="3.2 3.2" />
+          <circle cx="12" cy="12" r="3.4" />
+        </g>
       </symbol>
     </defs>
   </svg>
@@ -245,8 +302,226 @@
             </small>
           </div>
 
-          <!-- Tampilan Hasil: Bingkai Pratinjau + Pembagi Sebelum / Sesudah -->
+          <!-- Tampilan Hasil: Toolbar Masking & Subjek + Bingkai Pratinjau -->
           <div class="viewer" id="viewer" hidden>
+            <!-- Navigasi Mode Pratinjau (Bandingkan vs Edit Masker & Pilih Subjek) + Perapian Tepi -->
+            <div class="editor-head" id="editorHead">
+              <div
+                class="segmen view-switch"
+                id="viewSwitch"
+                role="tablist"
+                aria-label="Pilih mode tampilan pratinjau atau edit masker"
+                style="--jumlah: 2; --indeks: 0"
+              >
+                <span class="segmen-indikator" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="seg-btn view-tab active"
+                  data-view="compare"
+                  role="tab"
+                  aria-selected="true"
+                  id="viewCompareBtn"
+                >
+                  <svg class="ikon" aria-hidden="true"><use href="#i-compare" /></svg>
+                  <span>Bandingkan</span>
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn view-tab"
+                  data-view="edit"
+                  role="tab"
+                  aria-selected="false"
+                  id="viewEditBtn"
+                >
+                  <svg class="ikon" aria-hidden="true"><use href="#i-wand" /></svg>
+                  <span>Edit Masker &amp; Pilih Subjek</span>
+                </button>
+              </div>
+
+              <!-- Kontrol Perapian Tepi Presisi (Shrink/Expand & Kehalusan + Anti-Halo) -->
+              <div class="edge-bar" id="edgeBar" aria-label="Perapian tepi potongan">
+                <label class="mini-slider" for="edgeShiftRange" title="Kencangkan atau perluas batas tepi subjek (-3 s/d +3)">
+                  <span>Tepi <strong id="edgeShiftVal">0</strong></span>
+                  <input type="range" id="edgeShiftRange" min="-3" max="3" step="1" value="0" />
+                </label>
+
+                <label class="mini-slider" for="edgeSmoothRange" title="Haluskan transisi pinggiran potongan">
+                  <span>Halus <strong id="edgeSmoothVal">0</strong></span>
+                  <input type="range" id="edgeSmoothRange" min="0" max="4" step="1" value="0" />
+                </label>
+
+                <button
+                  type="button"
+                  class="chip-toggle active"
+                  id="decontamBtn"
+                  aria-pressed="true"
+                  title="Bersihkan bias warna latar (halo putih/warna) pada tepi semi-transparan dan rambut"
+                >
+                  <svg class="ikon" aria-hidden="true"><use href="#i-sparkles" /></svg>
+                  <span>Anti-Halo</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel Interaktif Edit Masker & Pilih Subjek (Muncul Saat Mode Edit Aktif) -->
+            <div class="mask-toolbar" id="maskToolbar" hidden>
+              <div class="mask-row">
+                <!-- Pilihan Alat: Pilih Cepat (Tongkat Subjek) vs Kuas Presisi -->
+                <div class="tool-group" role="group" aria-label="Alat seleksi subjek dan masker">
+                  <button
+                    type="button"
+                    class="tool-pill active"
+                    data-tool="wand"
+                    id="toolWandBtn"
+                    aria-pressed="true"
+                    title="Klik bagian objek pada gambar untuk mempertahankan atau menghapusnya secara cerdas"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-wand" /></svg>
+                    <span>Pilih Cepat</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="tool-pill"
+                    data-tool="brush"
+                    id="toolBrushBtn"
+                    aria-pressed="false"
+                    title="Usap manual menggunakan kuas presisi"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-brush" /></svg>
+                    <span>Kuas Masker</span>
+                  </button>
+                </div>
+
+                <!-- Pilihan Polaritas: Pertahankan (+) vs Hapus (-) -->
+                <div class="polarity-group" role="group" aria-label="Tindakan masker">
+                  <button
+                    type="button"
+                    class="pol-pill keep active"
+                    data-polarity="keep"
+                    id="polKeepBtn"
+                    aria-pressed="true"
+                    title="Pertahankan bagian ini agar tidak ikut terhapus"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-plus" /></svg>
+                    <span>Pertahankan</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pol-pill erase"
+                    data-polarity="erase"
+                    id="polEraseBtn"
+                    aria-pressed="false"
+                    title="Hapus bagian ini dari hasil potongan"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-minus" /></svg>
+                    <span>Hapus</span>
+                  </button>
+                </div>
+
+                <!-- Riwayat: Undo, Redo, & Reset AI -->
+                <div class="history-group" role="group" aria-label="Riwayat edit masker">
+                  <button
+                    type="button"
+                    class="mini-icon-btn"
+                    id="undoMaskBtn"
+                    disabled
+                    aria-label="Urungkan perubahan masker (Ctrl+Z)"
+                    title="Urungkan (Ctrl+Z)"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-undo" /></svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="mini-icon-btn"
+                    id="redoMaskBtn"
+                    disabled
+                    aria-label="Ulangi perubahan masker (Ctrl+Y)"
+                    title="Ulangi (Ctrl+Y)"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-redo" /></svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="mini-reset-btn"
+                    id="resetMaskBtn"
+                    title="Kembalikan masker ke hasil awal deteksi otomatis"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-reset" /></svg>
+                    <span id="resetMaskLabel">Reset AI</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mask-row mask-subrow">
+                <!-- Parameter Kontekstual: Pilih Cepat (Jangkauan Toleransi) -->
+                <div class="param-slot" id="wandParams">
+                  <label class="mini-slider wide" for="wandTolRange" title="Seberapa luas area warna seragam yang ikut terpilih dalam sekali klik">
+                    <span>Jangkauan Pilih <strong id="wandTolVal">32</strong></span>
+                    <input type="range" id="wandTolRange" min="10" max="70" step="1" value="32" />
+                  </label>
+                </div>
+
+                <!-- Parameter Kontekstual: Kuas Masker (Ukuran Kuas + Tepi Cerdas) -->
+                <div class="param-slot" id="brushParams" hidden>
+                  <label class="mini-slider wide" for="brushSizeRange" title="Ukuran diameter kuas ([ atau ] untuk mengubah cepat)">
+                    <span>Ukuran Kuas <strong id="brushSizeVal">36</strong>px</span>
+                    <input type="range" id="brushSizeRange" min="4" max="140" step="1" value="36" />
+                  </label>
+                  <button
+                    type="button"
+                    class="chip-toggle active"
+                    id="edgeSnapBtn"
+                    aria-pressed="true"
+                    title="Kuas otomatis mengikuti batas warna objek agar tidak meluber keluar garis tepi"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-edge" /></svg>
+                    <span>Tepi Cerdas</span>
+                  </button>
+                </div>
+
+                <!-- Pratinjau Lapisan Belakang (Ghost / Ruby Overlay, Transparan, Putih, Gelap) -->
+                <div class="backdrop-group" role="group" aria-label="Tampilan lapisan latar saat mengedit masker">
+                  <span class="backdrop-label">Latar:</span>
+                  <button
+                    type="button"
+                    class="bg-chip active"
+                    data-preview="ruby"
+                    title="Tampilkan bagian yang terhapus dalam bayangan merah transparan agar mudah dipilih kembali"
+                  >
+                    <span class="bg-dot dot-ruby" aria-hidden="true"></span>
+                    <span>Overlay Merah</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="bg-chip"
+                    data-preview="transparent"
+                    title="Tampilkan pola papan catur transparan"
+                  >
+                    <span class="bg-dot dot-checker" aria-hidden="true"></span>
+                    <span>Transparan</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="bg-chip"
+                    data-preview="white"
+                    title="Uji hasil potongan di atas latar putih bersih"
+                  >
+                    <span class="bg-dot dot-white" aria-hidden="true"></span>
+                    <span>Putih</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="bg-chip"
+                    data-preview="dark"
+                    title="Uji hasil potongan di atas latar gelap"
+                  >
+                    <span class="bg-dot dot-dark" aria-hidden="true"></span>
+                    <span>Gelap</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <div class="compare-frame">
               <div class="compare-box" id="compareBox">
                 <canvas id="resultCanvas"></canvas>
@@ -267,6 +542,9 @@
                 >
                   <span class="split-knob" aria-hidden="true">&harr;</span>
                 </div>
+
+                <!-- Indikator Lingkaran Kuas Langsung di Atas Kanvas -->
+                <div class="brush-cursor" id="brushCursor" hidden aria-hidden="true"></div>
 
                 <div class="loading-veil" id="loadingVeil" hidden>
                   <div class="spinner" aria-hidden="true"></div>
@@ -307,6 +585,6 @@
   <!-- Toast Kapsul Melayang -->
   <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=20261217-v2"></script>
 </body>
 </html>
